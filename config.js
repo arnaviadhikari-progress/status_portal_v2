@@ -13,8 +13,7 @@ module.exports = {
   email: {
     apiUrl: "https://api.sendgrid.com/v3/mail/send",
     sender: "no-reply@campuspulse.example",
-    //OLD CODE, Left for clarity - in reality would DEFINETLY be deleted.
-    //apiKey: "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"
+    //OLD CODE NOT LEFT - GitLeaks job still returned red with API key in comment. Deleted, but exists in history.
     apiKey: process.env.EMAIL_API_KEY
   },
 
