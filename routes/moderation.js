@@ -1,6 +1,7 @@
 // Process 3: Moderate Posts
 const express = require("express");
-const { exec } = require("child_process");
+//OLD CODE, KEPT FOR CLARITY: const { exec } = require("child_process");
+const { execFile } = require("child_process");
 const db = require("../db");
 const config = require("../config");
 const email = require("../services/email");
@@ -37,7 +38,8 @@ router.post("/api/log", requireLogin, (req, res) => {
 // Checks that the email service host resolves.
 router.get("/api/admin/health", requireLogin, (req, res) => {
   const host = req.query.host || config.emailHost;
-  exec("nslookup " + host, (err, stdout) => {
+  //OLD CODE, Kept for Clarity exec("nslookup " + host, (err, stdout) => {
+  execFile("nslookup", [host], (err,stdout) => {
     if (err) {
       return res.status(500).json({ healthy: false });
     }
