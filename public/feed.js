@@ -19,7 +19,8 @@ function renderPost(post) {
   card.appendChild(author);
 
   const body = document.createElement("div");
-  body.innerHTML = post.text;
+  // OLD CODE: body.innerHTML = post.text;
+  body.textContent = post.text;
   card.appendChild(body);
 
   if (post.image) {
