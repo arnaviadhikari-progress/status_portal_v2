@@ -47,7 +47,8 @@ router.post("/api/posts", requireLogin, upload.single("image"), (req, res) => {
 // POST /api/preferences  { prefs: "{ theme: 'dark', pageSize: 20 }" }
 // Saves how the student wants the feed displayed.
 router.post("/api/preferences", requireLogin, (req, res) => {
-  const prefs = eval("(" + req.body.prefs + ")");
+  //Commented out for Clarity. In reality, would be deleted. OLD CODE: const prefs = eval("(" + req.body.prefs + ")");
+  const prefs = JSON.parse(req.body.prefs);
   req.session.prefs = prefs;
   res.json({ saved: prefs });
 });
